@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f6f3" />
+  <title>Service pulse · Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="Pulse home"><span class="brand-mark">p<span>·</span></span><span class="brand-name">northstar<span>ops</span></span></a>
+    <div class="rail-label">WORKSPACE</div>
+    <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+    <a class="nav-item" href="#services"><span class="nav-icon">▦</span> Services</a>
+    <a class="nav-item" href="#activity"><span class="nav-icon">◷</span> Activity</a>
+    <div class="rail-bottom"><div class="avatar">OP</div><div><strong>Ops team</strong><small>Production</small></div><span class="dots">···</span></div>
+  </aside>
+
+  <main id="overview">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> Overview</div><div class="top-actions"><span class="live-dot"></span> Live data <span class="top-date" id="topDate">—</span><button class="icon-button" aria-label="Notifications">♧<i></i></button></div></header>
+    <section class="heading-row">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> MONDAY MORNING BRIEF</div><h1>Service pulse<span class="title-period">.</span></h1><p class="subtitle">A clear read on what’s happening across your services.</p></div>
+      <div class="updated"><span class="refresh-icon">↻</span><span>Last 30 days<br><strong id="dateLabel">Loading…</strong></span></div>
+    </section>
+
+    <section class="filters" aria-label="Dashboard filters">
+      <label class="filter-control service-filter"><span class="filter-icon">▦</span><select id="service"><option value="all">All services</option></select><span class="select-arrow">⌄</span></label>
+      <div class="filter-divider"></div>
+      <label class="filter-control date-filter"><span class="filter-caption">FROM</span><input type="date" id="from" aria-label="From date" /></label>
+      <span class="date-dash">—</span>
+      <label class="filter-control date-filter"><span class="filter-caption">TO</span><input type="date" id="to" aria-label="To date" /></label>
+      <label class="filter-control search-filter"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Find service or region" aria-label="Search service or region" /><kbd>↵</kbd></label>
+      <button class="reset-button" id="reset">Reset</button>
+    </section>
+
+    <section class="metric-grid" aria-label="Key metrics">
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">TOTAL REQUESTS</span><span class="metric-glyph mint">↗</span></div><div class="metric-value" id="requests">—</div><div class="metric-note"><span class="note-dot mint-dot"></span> Across selected period</div><div class="sparkline spark-mint"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">ERROR RATE</span><span class="metric-glyph amber">!</span></div><div class="metric-value" id="errorRate">—</div><div class="metric-note"><span class="note-dot amber-dot"></span><span id="errorsNote">Loading error volume</span></div><div class="sparkline spark-amber"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">P95 LATENCY</span><span class="metric-glyph blue">⌁</span></div><div class="metric-value"><span id="latency">—</span><small>ms</small></div><div class="metric-note"><span class="note-dot blue-dot"></span> Mean of daily p95 readings</div><div class="sparkline spark-blue"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">INFRASTRUCTURE SPEND</span><span class="metric-glyph violet">$</span></div><div class="metric-value" id="spend">—</div><div class="metric-note"><span class="note-dot violet-dot"></span><span id="spendNote">Valid cost records</span></div><div class="sparkline spark-violet"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel chart-panel" id="activity"><div class="panel-heading"><div><div class="section-kicker">TRAFFIC OVER TIME</div><h2>Daily requests</h2></div><div class="chart-legend"><span class="legend-mark"></span> Requests <span class="chart-unit">· per day</span></div></div><div class="chart-wrap"><div class="y-axis" id="yAxis"></div><div class="plot-area"><div class="grid-lines"><i></i><i></i><i></i><i></i></div><div class="bars" id="bars"></div><div class="x-axis" id="xAxis"></div></div></div><div class="chart-footer"><span id="chartCaption">Daily request volume across all services</span><span class="chart-foot-right">DAILY TOTAL</span></div></article>
+      <article class="panel health-panel"><div class="panel-heading"><div><div class="section-kicker">ATTENTION</div><h2>Worth a look</h2></div><span class="attention-mark">✳</span></div><div id="alerts" class="alerts"></div><div class="health-footer"><span class="health-indicator"></span><span id="healthFooter">Checking service trends</span></div></article>
+    </section>
+
+    <section class="panel services-panel" id="services"><div class="panel-heading services-heading"><div><div class="section-kicker">SERVICE BREAKDOWN</div><h2>At a glance</h2></div><span class="service-count" id="serviceCount">— services</span></div><div class="table-scroll"><table><thead><tr><th>SERVICE</th><th>REGION</th><th>REQUESTS</th><th>ERROR RATE</th><th>AVG P95</th><th>SPEND</th><th>STATUS</th></tr></thead><tbody id="serviceRows"></tbody></table></div><div class="table-footer" id="tableFooter">Loading service details…</div></section>
+    <footer class="page-footer"><span>northstar ops <span class="footer-sep">·</span> Usage snapshot</span><span>30 day window <span class="footer-sep">·</span> Data refreshes on page load</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
