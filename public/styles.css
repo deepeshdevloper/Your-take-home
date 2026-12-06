@@ -648,3 +648,30 @@ td:nth-child(n+3):nth-child(-n+6) { font-size: 12px; }
   .metric-value { font-size: 23px; }
   .table-footer, .page-footer { font-size: 10px; }
 }
+
+.submission-links { margin: 0 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.submission-link { min-width: 0; min-height: 78px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.submission-link:hover { transform: translateY(-2px); border-color: #b8d8d3; box-shadow: var(--shadow-raised); }
+.submission-link.primary { border-color: #b5ddd7; background: linear-gradient(120deg, #e7f5f2, #fff 70%); }
+.submission-link small, .submission-link strong { display: block; }
+.submission-link small { margin-bottom: 5px; color: #65778b; font: 500 10px 'IBM Plex Mono', monospace; letter-spacing: .7px; }
+.submission-link strong { color: #173a4a; font-size: 15px; font-weight: 700; }
+.submission-link > span:last-child { color: var(--green); font-size: 21px; }
+.submission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.submission-card { padding: clamp(18px, 2vw, 26px); }
+.submission-card h2 { margin: 8px 0 10px; }
+.submission-card p { margin: 0; color: #536275; font-size: 14px; line-height: 1.7; }
+.submission-card p + p { margin-top: 12px; }
+.submission-card pre { margin: 12px 0; padding: 13px 15px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #f4f7fa; color: #173a4a; font: 500 13px 'IBM Plex Mono', monospace; }
+.submission-card code { font: 500 .92em 'IBM Plex Mono', monospace; }
+.submission-card p code { padding: 2px 5px; border-radius: 4px; background: #edf3f5; color: #214d5a; }
+.submission-footer-link, .page-footer a, .crumb a { color: #176c70; text-decoration: none; }
+.submission-footer-link:hover, .page-footer a:hover, .crumb a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .submission-links, .submission-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .submission-link { min-height: 68px; padding: 14px; }
+  .submission-card { padding: 17px; }
+  .submission-card p { font-size: 14px; }
+  .page-footer { align-items: flex-start; }
+}

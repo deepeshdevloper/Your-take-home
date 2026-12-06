@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f6fa" />
+  <title>Submission notes | Service pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=theme-6" />
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="./" aria-label="Service pulse dashboard"><span class="brand-mark">p<span>.</span></span><span class="brand-name">northstar<span>ops</span></span></a>
+    <div class="rail-label">PROJECT</div>
+    <a class="nav-item" href="./"><span class="nav-icon">&#9634;</span> Dashboard</a>
+    <a class="nav-item active" href="submission.html"><span class="nav-icon">&#9776;</span> Submission notes</a>
+    <div class="rail-bottom"><div class="avatar">SP</div><div><strong>Service pulse</strong><small>Take-home project</small></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="crumb"><a href="./">Service pulse</a><span>/</span> Submission notes</div><div class="top-actions"><span class="live-dot"></span> Public project</div></header>
+    <section class="heading-row">
+      <div class="heading-copy"><div class="eyebrow"><span class="eyebrow-line"></span> FULL-STACK TAKE-HOME</div><h1>Work overview<span class="title-period">.</span></h1><p class="subtitle">A quick guide to the dashboard, its data decisions, and how to run it.</p></div>
+    </section>
+
+    <section class="submission-links" aria-label="Project links">
+      <a class="submission-link primary" href="./"><span><small>LIVE DASHBOARD</small><strong>Open Service pulse</strong></span><span aria-hidden="true">&#8599;</span></a>
+      <a class="submission-link" href="https://github.com/deepeshdevloper/Your-take-home"><span><small>PUBLIC REPOSITORY</small><strong>View source on GitHub</strong></span><span aria-hidden="true">&#8599;</span></a>
+    </section>
+
+    <section class="submission-grid">
+      <article class="panel submission-card"><div class="section-kicker">WHAT I BUILT</div><h2>An operations dashboard</h2><p>A small Node API and responsive dashboard for thirty days of service usage. It includes request volume, weighted error rate, mean daily p95 latency, infrastructure spend, service/date/search filters, a daily traffic chart, and an automatic latency trend alert.</p></article>
+      <article class="panel submission-card"><div class="section-kicker">DATA QUALITY</div><h2>Rough edges made visible</h2><p>Duplicate service/day rows are normalized and excluded from double counting. Missing latency readings stay missing and are omitted from latency averages. Negative cost records are excluded from spend. The dashboard calls out these issues instead of filling in synthetic values.</p></article>
+      <article class="panel submission-card"><div class="section-kicker">CODING AGENT</div><h2>How Codex was used</h2><p>Codex helped build the API and dashboard from the supplied JSON, handle data-quality issues, and refine the responsive layout and visual design. Follow-up direction focused on screen-size behavior, color theme, typography, and readable type sizes. The repository includes data-handling tests and run instructions.</p></article>
+      <article class="panel submission-card"><div class="section-kicker">RUN LOCALLY</div><h2>One command</h2><p>Requires Node.js 18 or newer. From the repository directory:</p><pre><code>npm start</code></pre><p>Then open <code>http://localhost:3000</code>. Run the data checks with <code>npm test</code>.</p></article>
+      <article class="panel submission-card change-card"><div class="section-kicker">WITH MORE TIME</div><h2>Validate alert thresholds</h2><p>I would confirm the latency and service-status thresholds with operations users before treating them as alerting policy, then add tests for more date-filter and malformed-record edge cases.</p></article>
+    </section>
+    <footer class="page-footer"><span>Service pulse <span class="footer-sep">&#183;</span> Take-home project</span><a href="./">Back to the live dashboard</a></footer>
+  </main>
+</body>
+</html>
