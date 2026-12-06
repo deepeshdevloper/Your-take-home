@@ -513,3 +513,34 @@ td:nth-child(n+3):nth-child(-n+6), .service-count, .alert-change { font-variant-
   .date-filter { gap: 2px; padding-right: 5px; padding-left: 5px; }
   .date-filter input { font-size: 9px; }
 }
+
+/* Give the navigation a strong anchor and bring small labels up to readable contrast. */
+.rail {
+  background: #123b2d;
+  border-color: #285340;
+  color: #e5efe9;
+}
+.brand { color: #f0f7f3; }
+.brand-mark { background: #2d8a61; }
+.brand-mark span { color: #d0f1df; }
+.brand-name span, .rail-bottom small { color: #b3c9bc; }
+.rail-label { color: #a3bdaf; }
+.nav-item { color: #c6d8ce; }
+.nav-icon { color: #a6c0b2; }
+.nav-item:hover { background: #1e503b; color: #f3fbf6; }
+.nav-item.active { background: #245b42; color: #f0fff5; }
+.nav-item.active .nav-icon { color: #a8e5c1; }
+.rail-bottom { border-color: #315b47; }
+.avatar { background: #2a5b43; color: #f1fff5; }
+.dots { color: #b3c9bc; }
+.metric-label, .filter-caption { color: #697a70; }
+.metric-note, .updated, .service-count, .table-footer, .page-footer { color: #66776d; }
+.topbar, .chart-legend, .chart-footer { color: #697970; }
+.x-axis, .y-axis { color: #68796f; }
+.subtitle { color: #627369; }
+.top-date { color: #68796f; }
+.alert-body { color: #746956; }
+.metric-value { color: #19392b; }
+.legend-mark { background: #25825b; }
+.bar { background: linear-gradient(0deg, #438c65, #8dc5a0); }
+.bar:hover { background: #26764f; }
