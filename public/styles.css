@@ -1,23 +1,24 @@
 :root {
   color-scheme: light;
-  --bg: #f4f6f3;
+  --bg: #f3f6f4;
   --paper: #fff;
-  --ink: #202b26;
-  --muted: #8c9690;
-  --line: #e8ece8;
-  --green: #21785c;
-  --green-dark: #174e3d;
+  --ink: #182b23;
+  --muted: #68786f;
+  --line: #dfe8e2;
+  --green: #187451;
+  --green-dark: #124b35;
   --mint: #dff4e8;
   --amber: #b8752b;
   --blue: #517fbe;
   --violet: #8065a8;
   --shadow: 0 2px 8px rgba(31, 52, 41, .035);
+  --shadow-raised: 0 10px 28px rgba(31, 52, 41, .08);
   --page-pad: clamp(16px, 3vw, 54px);
   --panel-pad: clamp(12px, 1.4vw, 20px);
 }
 
 * { box-sizing: border-box; }
-html { min-width: 240px; background: var(--bg); }
+html { min-width: 240px; background: var(--bg); scroll-behavior: smooth; }
 body {
   min-width: 240px;
   min-height: 100vh;
@@ -220,6 +221,9 @@ h1 { margin: 9px 0 5px; font-size: clamp(26px, 2.2vw, 34px); font-weight: 600; l
 
 .metric-grid { margin-top: 15px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
 .metric-card, .panel { min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); box-shadow: var(--shadow); }
+.metric-card, .panel { border-radius: 12px; }
+.metric-card { transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.metric-card:hover { transform: translateY(-2px); border-color: #c9dbcf; box-shadow: var(--shadow-raised); }
 .metric-card { position: relative; min-height: 136px; overflow: hidden; padding: 15px 16px 34px; }
 .metric-top { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .metric-label { min-width: 0; font-size: clamp(7px, .55vw, 8.5px); letter-spacing: .6px; overflow-wrap: anywhere; }
@@ -417,6 +421,21 @@ td:nth-child(n+3):nth-child(-n+6) { color: #536057; font: 10px 'DM Mono', monosp
 
 /* Phone layout: controls form a two-column filter grid and table data becomes cards. */
 @media (max-width: 640px) {
+  .nav-item, .nav-item.active {
+    width: auto;
+    height: 42px;
+    min-height: 42px;
+    flex: 0 0 auto;
+    justify-content: center;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 5px;
+    gap: 0;
+    font-size: 8px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .nav-icon { font-size: 14px; }
   :root { --panel-pad: 13px; }
   main { padding-right: 14px; padding-left: 14px; }
   .topbar { min-height: 48px; }
@@ -446,7 +465,7 @@ td:nth-child(n+3):nth-child(-n+6) { color: #536057; font: 10px 'DM Mono', monosp
   .brand { gap: 6px; }
   .brand-mark { width: 29px; height: 29px; flex-basis: 29px; line-height: 28px; }
   .brand-name { font-size: 12px; }
-  .nav-item, .nav-item.active { width: 32px; flex-basis: 32px; }
+  .nav-item, .nav-item.active { min-width: 31px; padding: 0 3px; font-size: 7px; }
   .crumb { display: none; }
   .filters { grid-template-columns: minmax(0, 1fr); }
   .service-filter, .search-filter, .reset-button { grid-column: 1; }
@@ -466,4 +485,27 @@ td:nth-child(n+3):nth-child(-n+6) { color: #536057; font: 10px 'DM Mono', monosp
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Keyboard users should always see where focus moves. */
+:focus-visible { outline: 3px solid #7bb896; outline-offset: 2px; }
+select, input, button { accent-color: var(--green); }
+.filter-control:focus-within { border-color: #7bb896; box-shadow: 0 0 0 3px rgba(65, 145, 98, .12); }
+.nav-item { transition: background-color .16s ease, color .16s ease; }
+.nav-item:hover { background: #f0f6f2; color: var(--green-dark); }
+.topbar, .table-footer, .chart-footer { border-color: #e5ece7; }
+.section-kicker, .filter-caption, .rail-label { color: #718078; }
+.service-filter select, .date-filter input, .search-filter input { min-height: 32px; }
+
+@media (max-width: 320px) {
+  :root { --panel-pad: 10px; }
+  main { padding-right: 10px; padding-left: 10px; }
+  .rail { padding-right: 7px; padding-left: 7px; }
+  .brand { gap: 4px; }
+  .brand-mark { width: 27px; height: 27px; flex-basis: 27px; line-height: 26px; }
+  .brand-name { font-size: 11px; }
+  .nav-item, .nav-item.active { min-width: 28px; padding: 0 2px; font-size: 6px; }
+  .metric-card { padding-right: 10px; padding-left: 10px; }
+  .date-filter { gap: 2px; padding-right: 5px; padding-left: 5px; }
+  .date-filter input { font-size: 9px; }
 }
