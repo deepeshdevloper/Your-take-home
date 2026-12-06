@@ -3,12 +3,61 @@ const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const dateFmt = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' });
 let initial = true;
+const appBase = new URL('./', location.href);
 
 function shortDate(iso) { return dateFmt.format(new Date(`${iso}T00:00:00`)); }
 function esc(value) { return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 function mean(rows, key) {
   const values = rows.map((row) => row[key]).filter((value) => typeof value === 'number' && Number.isFinite(value) && value >= 0);
   return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+}
+
+function summarizeRows(rows) {
+  const requests = rows.reduce((sum, row) => sum + (typeof row.requests === 'number' && row.requests >= 0 ? row.requests : 0), 0);
+  const errors = rows.reduce((sum, row) => sum + (typeof row.errors === 'number' && row.errors >= 0 ? row.errors : 0), 0);
+  const costs = rows.filter((row) => typeof row.cost_usd === 'number' && Number.isFinite(row.cost_usd) && row.cost_usd >= 0);
+  const latency = mean(rows, 'p95_ms');
+  return {
+    requests, errors, errorRate: requests ? errors / requests * 100 : 0,
+    cost: costs.reduce((sum, row) => sum + row.cost_usd, 0), costRowsExcluded: rows.length - costs.length,
+    p95Ms: latency, latencyRowsMissing: rows.length - rows.filter((row) => typeof row.p95_ms === 'number' && Number.isFinite(row.p95_ms) && row.p95_ms >= 0).length,
+  };
+}
+
+function buildStaticDashboard(allRows, meta, filters) {
+  const service = filters.service || 'all';
+  const query = (filters.search || '').trim().toLowerCase();
+  const records = allRows.filter((row) =>
+    (service === 'all' || row.service === service.toLowerCase()) &&
+    (!filters.from || row.date >= filters.from) && (!filters.to || row.date <= filters.to) &&
+    (!query || [row.service, row.region].some((value) => String(value ?? '').toLowerCase().includes(query)))
+  ).sort((a, b) => a.date.localeCompare(b.date) || a.service.localeCompare(b.service));
+  const byDate = new Map();
+  for (const row of records) {
+    if (!byDate.has(row.date)) byDate.set(row.date, []);
+    byDate.get(row.date).push(row);
+  }
+  const series = [...byDate].map(([date, daily]) => ({ date, ...summarizeRows(daily) }));
+  const dates = [...new Set(records.map((row) => row.date))].sort();
+  const alerts = [];
+  if (dates.length >= 14) {
+    const recentDates = new Set(dates.slice(-7));
+    const priorDates = new Set(dates.slice(-14, -7));
+    for (const name of new Set(records.map((row) => row.service))) {
+      const values = records.filter((row) => row.service === name && typeof row.p95_ms === 'number' && Number.isFinite(row.p95_ms) && row.p95_ms >= 0);
+      const recent = values.filter((row) => recentDates.has(row.date)).map((row) => row.p95_ms);
+      const prior = values.filter((row) => priorDates.has(row.date)).map((row) => row.p95_ms);
+      if (recent.length < 4 || prior.length < 4) continue;
+      const current = recent.reduce((a, b) => a + b, 0) / recent.length;
+      const previous = prior.reduce((a, b) => a + b, 0) / prior.length;
+      if (current > previous * 1.15 && current - previous >= 20) alerts.push({ service: name, metric: 'p95 latency', previous, current, changePct: (current / previous - 1) * 100 });
+    }
+  }
+  return {
+    services: [...new Set(allRows.map((row) => row.service))].sort(), records, series, alerts,
+    summary: summarizeRows(records), excludedDuplicates: meta.excludedDuplicates || 0,
+    missingServiceDays: meta.missingServiceDays || 0,
+  };
 }
 
 function renderChart(series) {
@@ -63,12 +112,19 @@ function renderTable(records, excludedDuplicates, missingServiceDays) {
 }
 
 async function load() {
+  const filters = Object.fromEntries(['service', 'from', 'to', 'search'].map((id) => [id, $(`#${id}`).value]));
   const query = new URLSearchParams();
-  for (const id of ['service', 'from', 'to', 'search']) if ($(`#${id}`).value) query.set(id, $(`#${id}`).value);
+  for (const [key, value] of Object.entries(filters)) if (value) query.set(key, value);
   try {
-    const response = await fetch(`/api/dashboard?${query}`);
-    if (!response.ok) throw new Error('Dashboard request failed');
-    const data = await response.json();
+    let response = await fetch(new URL(`api/dashboard?${query}`, appBase));
+    let data;
+    if (response.ok) data = await response.json();
+    else {
+      const staticResponse = await fetch(new URL('usage.json', appBase));
+      if (!staticResponse.ok) throw new Error('Dashboard data could not be loaded');
+      const staticData = await staticResponse.json();
+      data = buildStaticDashboard(staticData.records, staticData, filters);
+    }
     if (initial) {
       const select = $('#service');
       for (const name of data.services) select.insertAdjacentHTML('beforeend', `<option value="${esc(name)}">${esc(name)}</option>`);

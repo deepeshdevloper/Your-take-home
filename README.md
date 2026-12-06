@@ -12,6 +12,10 @@ npm start
 
 Then open [http://localhost:3000](http://localhost:3000). To use another port, set `PORT` before starting the server.
 
+## Public live demo
+
+The `main` branch includes a GitHub Pages workflow that publishes the dashboard files in `public/`. For the static site, the browser falls back to the included normalized `public/usage.json` and applies filters locally; the Node API remains available when running with `npm start`. In repository Settings → Pages, set the source to **GitHub Actions**. GitHub Pages then publishes the next successful workflow run at `https://deepeshdevloper.github.io/Your-take-home/`.
+
 ## What it shows
 
 - Request volume, weighted error rate, mean daily p95 latency, and infrastructure spend for the selected period.
