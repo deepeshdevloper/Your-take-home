@@ -102,7 +102,7 @@ function renderTable(records, excludedDuplicates, missingServiceDays) {
   $('#serviceCount').textContent = `${rows.length} service${rows.length === 1 ? '' : 's'}`;
   $('#serviceRows').innerHTML = rows.map((row) => {
     const watch = row.errorRate >= 1.5 || (row.latency != null && row.latency >= 500);
-    return `<tr><td>${esc(row.service)}</td><td>${esc(row.region)}</td><td>${number.format(row.requests)}</td><td class="${watch ? 'error-warn' : 'error-good'}">${row.errorRate.toFixed(2)}%</td><td>${row.latency == null ? '—' : `${Math.round(row.latency)} ms`}</td><td>${money.format(row.spend)}</td><td><span class="status ${watch ? 'watch' : ''}"><i></i>${watch ? 'Watch' : 'Healthy'}</span></td></tr>`;
+    return `<tr><td data-label="Service">${esc(row.service)}</td><td data-label="Region">${esc(row.region)}</td><td data-label="Requests">${number.format(row.requests)}</td><td data-label="Error rate" class="${watch ? 'error-warn' : 'error-good'}">${row.errorRate.toFixed(2)}%</td><td data-label="Avg p95">${row.latency == null ? '—' : `${Math.round(row.latency)} ms`}</td><td data-label="Spend">${money.format(row.spend)}</td><td data-label="Status"><span class="status ${watch ? 'watch' : ''}"><i></i>${watch ? 'Watch' : 'Healthy'}</span></td></tr>`;
   }).join('') || '<tr><td colspan="7">No services match these filters.</td></tr>';
   const nullLatency = records.filter((row) => !(typeof row.p95_ms === 'number' && Number.isFinite(row.p95_ms))).length;
   const negativeCosts = records.filter((row) => !(typeof row.cost_usd === 'number' && Number.isFinite(row.cost_usd) && row.cost_usd >= 0)).length;
